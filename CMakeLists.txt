@@ -1,18 +1,13 @@
-# MiniDB
+cmake_minimum_required(VERSION 3.20)
 
-MiniDB is a lightweight database management system built in C++.
+project(ForgeDB)
 
-## Goals
+set(CMAKE_CXX_STANDARD 17)
 
-- Learn database internals
-- Implement storage engine
-- Build a query parser
-- Support CREATE, INSERT, SELECT and DELETE
+include_directories(include)
 
-## Project Structure
-
-- src/       Source files
-- include/   Header files
-- docs/      Documentation
-- data/      Database files
-- tests/     Test programs
+add_executable(ForgeDB
+    src/main.cpp
+    src/Record.cpp
+    src/StorageManager.cpp
+)
