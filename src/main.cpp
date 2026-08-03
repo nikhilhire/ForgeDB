@@ -15,48 +15,56 @@ int main()
         cout << "2. View Records\n";
         cout << "3. Exit\n";
         cout << "Enter choice: ";
+
         cin >> choice;
+
 
         if (choice == 1)
         {
-            // Insert code
-               int id, age;
-             string name;
+            int id, age;
+            string name;
 
             cout << "Enter ID: ";
             cin >> id;
 
+            cin.ignore();
+
             cout << "Enter Name: ";
-            cin >> name;
+            getline(cin, name);
 
-          cout << "Enter Age: ";
-           cin >> age;
+            cout << "Enter Age: ";
+            cin >> age;
 
-       Record record(id, name, age);
 
-        storage.saveRecord(record);
+            Record record(id, name, age);
 
-        cout << "Record Saved!\n";
+            storage.saveRecord(record);
+
+            cout << "Record Saved!\n";
         }
+
+
         else if (choice == 2)
         {
-            // Read code
             vector<Record> records = storage.loadRecords();
 
-          cout << "\n------ Records ------\n";
+            cout << "Vector size = " << records.size() << endl;
 
-          for (Record r : records)
-          {
-                cout << "ID   : " << r.id << endl;
-                cout << "Name : " << r.name << endl;
-                cout << "Age  : " << r.age << endl;
-               cout << "----------------------\n";
-          }
+            for (auto &record : records)
+            {
+                cout << "\nID   : " << record.id;
+                cout << "\nName : " << record.name;
+                cout << "\nAge  : " << record.age << endl;
+            }
         }
+
+
         else if (choice == 3)
         {
             break;
         }
+
+
         else
         {
             cout << "Invalid choice!\n";

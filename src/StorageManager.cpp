@@ -5,45 +5,62 @@
 
 using namespace std;
 
+
+// =======================
+// Save Record
+// =======================
 void StorageManager::saveRecord(const Record& record)
 {
-    ofstream file("student.db", ios::app);
+    ofstream file("../data/student.db", ios::app);
 
     if (!file.is_open())
     {
-        cout << "Failed to open student.db for writing!\n";
+        cout << "Failed to open data/student.db for writing!\n";
         return;
     }
 
-    file << record.id << " "
-         << record.name << " "
-         << record.age << endl;
+    file << record.id << '\n';
+    file << record.name << '\n';
+    file << record.age << '\n';
 
-    cout << "Saved to student.db\n";
+    file.close();
+
+    cout << "Saved to data/student.db\n";
 }
 
+
+// =======================
+// Load Records
+// =======================
 vector<Record> StorageManager::loadRecords()
 {
     vector<Record> records;
 
-    ifstream file("student.db");
+    ifstream file("../data/student.db");
 
     if (!file.is_open())
     {
-        cout << "Failed to open student.db for reading!\n";
+        cout << "Failed to open data/student.db for reading!\n";
         return records;
     }
 
     int id;
-    string name;
     int age;
+    string name;
 
-    while (file >> id >> name >> age)
+    while (file >> id)
     {
-        cout << "Read: " << id << " " << name << " " << age << endl;
+        file.ignore();
+
+        getline(file, name);
+
+        file >> age;
+        file.ignore();
 
         records.push_back(Record(id, name, age));
     }
+
+    file.close();
 
     cout << "Total Records = " << records.size() << endl;
 
